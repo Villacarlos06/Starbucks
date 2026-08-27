@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Starbucks Inventory</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                ★
+            </div>
+
+            <div class="brand-text">
+                <h2>Starbucks</h2>
+                <span>Inventory System</span>
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-menu">
+
+            <a href="dashboard.html" class="menu-item active">
+                <span class="menu-icon">▣</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="inventory.html" class="menu-item">
+                <span class="menu-icon">▤</span>
+                <span>Inventory</span>
+            </a>
+
+            <a href="#" class="menu-item">
+                <span class="menu-icon">⇄</span>
+                <span>Stock Movement</span>
+            </a>
+
+            <a href="#" class="menu-item">
+                <span class="menu-icon">▱</span>
+                <span>Suppliers</span>
+            </a>
+
+            <a href="#" class="menu-item">
+                <span class="menu-icon">▧</span>
+                <span>Transactions</span>
+            </a>
+
+            <a href="#" class="menu-item">
+                <span class="menu-icon">◫</span>
+                <span>Reports</span>
+            </a>
+
+            <a href="#" class="menu-item">
+                <span class="menu-icon">♙</span>
+                <span>Users</span>
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="store-status">
+
+                <span class="status-dot"></span>
+
+                <div>
+                    <strong>Store Online</strong>
+                    <small>Inventory synced</small>
+                </div>
+
+            </div>
+
+
+            <button class="logout-btn" id="logoutBtn">
+
+                <span>↪</span>
+
+                Logout
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MOBILE OVERLAY -->
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <button
+                class="mobile-menu"
+                id="mobileMenu">
+
+                ☰
+
+            </button>
+
+
+            <div class="topbar-left">
+
+                <div>
+
+                    <h1>Dashboard</h1>
+
+                    <p>
+                        Welcome back! Here's what's happening with your store.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <button class="notification-btn">
+
+                    ♢
+
+                    <span class="notification-badge">
+                        3
+                    </span>
+
+                </button>
+
+
+                <div class="user-profile">
+
+                    <div class="user-avatar">
+                        A
+                    </div>
+
+                    <div class="user-info">
+
+                        <strong>Admin</strong>
+
+                        <span>Administrator</span>
+
+                    </div>
+
+                    <span class="arrow">
+                        ▾
+                    </span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE -->
+
+        <div class="page-container">
+
+
+            <!-- DATE -->
+
+            <div class="dashboard-heading">
+
+                <div>
+
+                    <span class="page-label">
+                        STORE OVERVIEW
+                    </span>
+
+                    <h2>
+                        Today's Overview
+                    </h2>
+
+                </div>
+
+
+                <div class="date-box">
+
+                    <span>Today</span>
+
+                    <strong id="currentDate">
+                        --
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- STAT CARDS -->
+
+            <section class="stats-grid">
+
+
+                <div class="stat-card">
+
+                    <div class="stat-card-top">
+
+                        <div class="stat-icon inventory-icon">
+                            ▤
+                        </div>
+
+                        <span class="stat-change positive">
+                            +8.2%
+                        </span>
+
+                    </div>
+
+                    <p>Total Products</p>
+
+                    <h3 id="totalProducts">
+                        0
+                    </h3>
+
+                    <small>
+                        Items in inventory
+                    </small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-card-top">
+
+                        <div class="stat-icon stock-icon">
+                            ⇅
+                        </div>
+
+                        <span class="stat-change positive">
+                            +12.4%
+                        </span>
+
+                    </div>
+
+                    <p>Stock Value</p>
+
+                    <h3 id="stockValue">
+                        ₱0
+                    </h3>
+
+                    <small>
+                        Current inventory value
+                    </small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-card-top">
+
+                        <div class="stat-icon warning-icon">
+                            !
+                        </div>
+
+                        <span class="stat-change warning">
+                            Attention
+                        </span>
+
+                    </div>
+
+                    <p>Low Stock</p>
+
+                    <h3 id="lowStock">
+                        0
+                    </h3>
+
+                    <small>
+                        Need restocking
+                    </small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-card-top">
+
+                        <div class="stat-icon danger-icon">
+                            ×
+                        </div>
+
+                        <span class="stat-change danger">
+                            Urgent
+                        </span>
+
+                    </div>
+
+                    <p>Out of Stock</p>
+
+                    <h3 id="outOfStock">
+                        0
+                    </h3>
+
+                    <small>
+                        Items unavailable
+                    </small>
+
+                </div>
+
+            </section>
+
+
+            <!-- DASHBOARD GRID -->
+
+            <section class="dashboard-grid">
+
+
+                <!-- INVENTORY STATUS -->
+
+                <div class="dashboard-card inventory-status-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h3>Inventory Status</h3>
+
+                            <p>
+                                Current stock condition
+                            </p>
+
+                        </div>
+
+                        <a href="inventory.html">
+                            View All →
+                        </a>
+
+                    </div>
+
+
+                    <div class="inventory-status">
+
+                        <div class="status-item">
+
+                            <div class="status-circle available">
+                                ✓
+                            </div>
+
+                            <div class="status-info">
+
+                                <strong>
+                                    Available
+                                </strong>
+
+                                <span>
+                                    Products with healthy stock
+                                </span>
+
+                            </div>
+
+                            <strong
+                                id="availableCount"
+                                class="status-number">
+
+                                0
+
+                            </strong>
+
+                        </div>
+
+
+                        <div class="status-item">
+
+                            <div class="status-circle low">
+                                !
+                            </div>
+
+                            <div class="status-info">
+
+                                <strong>
+                                    Low Stock
+                                </strong>
+
+                                <span>
+                                    Below reorder level
+                                </span>
+
+                            </div>
+
+                            <strong
+                                id="lowCount2"
+                                class="status-number">
+
+                                0
+
+                            </strong>
+
+                        </div>
+
+
+                        <div class="status-item">
+
+                            <div class="status-circle out">
+                                ×
+                            </div>
+
+                            <div class="status-info">
+
+                                <strong>
+                                    Out of Stock
+                                </strong>
+
+                                <span>
+                                    Requires immediate action
+                                </span>
+
+                            </div>
+
+                            <strong
+                                id="outCount2"
+                                class="status-number">
+
+                                0
+
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RECENT ACTIVITY -->
+
+                <div class="dashboard-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h3>Recent Activity</h3>
+
+                            <p>
+                                Latest inventory movements
+                            </p>
+
+                        </div>
+
+                        <a href="#">
+                            View All →
+                        </a>
+
+                    </div>
+
+
+                    <div id="recentActivity">
+
+                        <!-- JavaScript -->
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- LOW STOCK TABLE -->
+
+            <section class="dashboard-card low-stock-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>Low Stock Alerts</h3>
+
+                        <p>
+                            Products that require your attention
+                        </p>
+
+                    </div>
+
+                    <button
+                        class="outline-btn"
+                        onclick="location.href='inventory.html'">
+
+                        Manage Inventory
+
+                    </button>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>PRODUCT</th>
+
+                                <th>CATEGORY</th>
+
+                                <th>STOCK</th>
+
+                                <th>REORDER LEVEL</th>
+
+                                <th>STATUS</th>
+
+                                <th>ACTION</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="lowStockTable">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+        </div>
+
+    </main>
+
+
+    <script src="dashboard.js"></script>
+
+</body>
+</html>

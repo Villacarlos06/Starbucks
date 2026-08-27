@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventory Management</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="wrapper">
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+      <h2>☕ Inventory System</h2>
+      <a href="dashboard.html">🏠 Dashboard</a>
+      <a href="inventory.html" class="active">📦 Inventory</a>
+      <a href="stock-in.html">📥 Stock In</a>
+      <a href="stock-out.html">📤 Stock Out / Sales</a>
+      <a href="reports.html">📊 Reports</a>
+      <a href="suppliers.html">🏪 Suppliers</a>
+      <a href="#" id="logoutBtn" style="color:#FFD700;margin-top:2rem;">🚪 Logout</a>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="content">
+      <h1>Inventory Management</h1>
+
+      <!-- Add / Edit Form -->
+      <div class="card">
+        <h3 id="formTitle">Add New Product</h3>
+        <form id="productForm">
+          <input type="text" id="productName" placeholder="Product Name" required />
+          <input type="text" id="category" placeholder="Category (e.g. Beverages)" />
+          <input type="number" id="quantity" placeholder="Quantity" required min="0" />
+          <input type="number" step="0.01" id="price" placeholder="Unit Price ₱" required min="0" />
+          <input type="hidden" id="editId" />
+          <button type="submit">Save Product</button>
+        </form>
+      </div>
+
+      <!-- Search & Inventory List -->
+      <div class="card">
+        <input type="text" id="searchInput" placeholder="🔍 Search products..." oninput="filterProducts()" />
+      </div>
+
+      <div class="card">
+        <h3>Product List</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Product Name</th>
+              <th>Category</th>
+              <th>Quantity</th>
+              <th>Unit Price</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="inventoryTable">
+            <tr><td colspan="6">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="inventory.js"></script>
+</body>
+</html>

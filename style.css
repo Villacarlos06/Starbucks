@@ -1,0 +1,81 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+:root {
+  --green: #00704A;
+  --light: #F7F7F7;
+  --dark: #2C2C2C;
+  --danger: #D32F2F;
+  --radius: 10px;
+  --shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+body { background: #E8F5F0; color: var(--dark); }
+
+/* Login */
+.login-container {
+  max-width: 400px;
+  margin: 80px auto;
+  padding: 2rem;
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.login-container h2 { text-align: center; color: var(--green); margin-bottom: 1.5rem; }
+input, button {
+  width: 100%;
+  padding: 0.8rem;
+  margin: 0.5rem 0;
+  border: 1px solid #CCC;
+  border-radius: var(--radius);
+  font-size: 1rem;
+}
+button { background: var(--green); color: white; border: none; cursor: pointer; font-weight: 600; }
+button:hover { background: #005F3E; }
+
+/* Layout */
+.wrapper { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 240px;
+  background: var(--green);
+  color: white;
+  padding: 1.5rem;
+  position: fixed;
+  height: 100vh;
+  transition: 0.3s;
+}
+.sidebar h2 { font-size: 1.2rem; margin-bottom: 2rem; }
+.sidebar a {
+  display: block;
+  color: white;
+  text-decoration: none;
+  padding: 0.8rem;
+  margin: 0.3rem 0;
+  border-radius: 6px;
+}
+.sidebar a:hover, .sidebar a.active { background: rgba(255,255,255,0.2); }
+.content { margin-left: 240px; padding: 2rem; flex: 1; }
+
+/* Cards & Tables */
+.card {
+  background: white;
+  padding: 1.2rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 1.5rem;
+}
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+th, td { padding: 0.8rem; text-align: left; border-bottom: 1px solid #EEE; }
+th { background: var(--light); }
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .sidebar { width: 0; padding: 0; overflow: hidden; }
+  .content { margin-left: 0; padding: 1rem; }
+  table { display: block; overflow-x: auto; }
+}
